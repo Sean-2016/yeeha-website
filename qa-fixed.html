@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q&A - 公司名</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <div id="navbar-container"></div>
+
+  <!-- Hero Section -->
+  <section class="qa-hero py-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <h1 class="display-4 fw-bold text-primary mb-3">找到你想要的答案</h1>
+          <p class="lead mb-4">我们整理了最常见的问题，帮助你快速了解我们的平台和服务</p>
+          
+          <!-- Search Bar -->
+          <div class="search-container mb-4">
+            <div class="input-group">
+              <span class="input-group-text bg-white border-end-0">
+                <i class="fas fa-search text-muted"></i>
+              </span>
+              <input type="text" class="form-control border-start-0" placeholder="输入你的问题或关键词..." id="qaSearch">
+            </div>
+          </div>
+          
+          <!-- Common Topics -->
+          <div class="common-topics">
+            <p class="text-muted mb-2">热门问题：</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#streamer" class="btn btn-outline-primary btn-sm">如何申请主播？</a>
+              <a href="#guild" class="btn btn-outline-primary btn-sm">公会分成政策</a>
+              <a href="#bd" class="btn btn-outline-primary btn-sm">BD合作流程</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 text-center">
+          <div class="qa-illustration">
+            <i class="fas fa-question-circle text-primary" style="font-size: 8rem; opacity: 0.1;"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Secondary Navigation -->
+  <section class="secondary-nav py-3 bg-light">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <ul class="nav nav-pills justify-content-center" id="qaTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="streamer-tab" data-bs-toggle="pill" data-bs-target="#streamer-content" type="button" role="tab" aria-controls="streamer-content" aria-selected="true">
+                <i class="fas fa-user-circle me-2"></i>主播专区
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="guild-tab" data-bs-toggle="pill" data-bs-target="#guild-content" type="button" role="tab" aria-controls="guild-content" aria-selected="false">
+                <i class="fas fa-users me-2"></i>公会专区
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="bd-tab" data-bs-toggle="pill" data-bs-target="#bd-content" type="button" role="tab" aria-controls="bd-content" aria-selected="false">
+                <i class="fas fa-handshake me-2"></i>BD专区
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content Section -->
+  <section class="qa-content py-5">
+    <div class="container">
+      <div class="tab-content" id="qaTabContent">
+        <!-- 主播专区 -->
+        <div class="tab-pane fade show active" id="streamer-content" role="tabpanel" aria-labelledby="streamer-tab">
+          <div class="row">
+            <div class="col-lg-8 mx-auto">
+              <div class="accordion" id="streamerAccordion">
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingStreamer1">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseStreamer1" aria-expanded="true" aria-controls="collapseStreamer1">
+                      <i class="fas fa-question-circle text-primary me-2"></i>
+                      我没有直播经验，可以申请吗？
+                    </button>
+                  </h2>
+                  <div id="collapseStreamer1" class="accordion-collapse collapse show" aria-labelledby="headingStreamer1" data-bs-parent="#streamerAccordion">
+                    <div class="accordion-body">
+                      <p>当然可以！我们有完善的新人培训体系，从设备调试到内容规划，1对1专属运营会全程指导你。无论你是素人还是有一定经验的主播，我们都有相应的扶持政策。</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingStreamer2">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseStreamer2" aria-expanded="false" aria-controls="collapseStreamer2">
+                      <i class="fas fa-question-circle text-primary me-2"></i>
+                      主播的收入构成是怎样的？
+                    </button>
+                  </h2>
+                  <div id="collapseStreamer2" class="accordion-collapse collapse" aria-labelledby="headingStreamer2" data-bs-parent="#streamerAccordion">
+                    <div class="accordion-body">
+                      <p>主播收入主要包括：</p>
+                      <ul>
+                        <li><strong>礼物分成</strong>：观众打赏礼物的分成收入</li>
+                        <li><strong>底薪保障</strong>：每月固定的底薪保障</li>
+                        <li><strong>活动奖金</strong>：参与平台活动的额外奖励</li>
+                        <li><strong>流量扶持</strong>：平台流量倾斜带来的收入增长</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingStreamer3">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseStreamer3" aria-expanded="false" aria-controls="collapseStreamer3">
+                      <i class="fas fa-question-circle text-primary me-2"></i>
+                      申请主播需要什么设备？
+                    </button>
+                  </h2>
+                  <div id="collapseStreamer3" class="accordion-collapse collapse" aria-labelledby="headingStreamer3" data-bs-parent="#streamerAccordion">
+                    <div class="accordion-body">
+                      <p>基础设备要求：</p>
+                      <ul>
+                        <li>智能手机或电脑</li>
+                        <li>稳定的网络连接</li>
+                        <li>安静的环境</li>
+                        <li>基础的直播软件</li>
+                      </ul>
+                      <p>我们会提供设备调试指导和技术支持。</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 公会专区 -->
+        <div class="tab-pane fade" id="guild-content" role="tabpanel" aria-labelledby="guild-tab">
+          <div class="row">
+            <div class="col-lg-8 mx-auto">
+              <div class="accordion" id="guildAccordion">
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingGuild1">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGuild1" aria-expanded="true" aria-controls="collapseGuild1">
+                      <i class="fas fa-question-circle text-primary me-2"></i>
+                      申请公会需要什么资质？
+                    </button>
+                  </h2>
+                  <div id="collapseGuild1" class="accordion-collapse collapse show" aria-labelledby="headingGuild1" data-bs-parent="#guildAccordion">
+                    <div class="accordion-body">
+                      <p>公会申请需要满足以下条件：</p>
+                      <ul>
+                        <li>有稳定的主播资源</li>
+                        <li>具备公会管理经验</li>
+                        <li>有良好的信誉记录</li>
+                        <li>能够提供运营支持</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingGuild2">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGuild2" aria-expanded="false" aria-controls="collapseGuild2">
+                      <i class="fas fa-question-circle text-primary me-2"></i>
+                      公会的收益模式是怎样的？
+                    </button>
+                  </h2>
+                  <div id="collapseGuild2" class="accordion-collapse collapse" aria-labelledby="headingGuild2" data-bs-parent="#guildAccordion">
+                    <div class="accordion-body">
+                      <p>公会收益主要包括：</p>
+                      <ul>
+                        <li><strong>流水返点</strong>：公会主播流水的一定比例返点</li>
+                        <li><strong>管理奖励</strong>：公会管理绩效奖励</li>
+                        <li><strong>拉新奖励</strong>：引入新主播的奖励</li>
+                        <li><strong>活动奖金</strong>：参与平台活动的额外奖励</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingGuild3">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGuild3" aria-expanded="false" aria-controls="collapseGuild3">
+                      <i class="fas fa-question-circle text-primary me-2"></i>
+                      平台对公会有哪些扶持政策？
+                    </button>
+                  </h2>
+                  <div id="collapseGuild3" class="accordion-collapse collapse" aria-labelledby="headingGuild3" data-bs-parent="#guildAccordion">
+                    <div class="accordion-body">
+                      <p>平台为公会提供以下扶持：</p>
+                      <ul>
+                        <li>流量倾斜和推荐位</li>
+                        <li>专属运营团队支持</li>
+                        <li>培训和技术指导</li>
+                        <li>活动优先参与权</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BD专区 -->
+        <div class="tab-pane fade" id="bd-content" role="tabpanel" aria-labelledby="bd-tab">
+          <div class="row">
+            <div class="col-lg-8 mx-auto">
+              <div class="accordion" id="bdAccordion">
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingBD1">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBD1" aria-expanded="true" aria-controls="collapseBD1">
+                      <i class="fas fa-question-circle text-primary me-2"></i>
+                      我如何证明这个主播/公会是我推荐的？
+                    </button>
+                  </h2>
+                  <div id="collapseBD1" class="accordion-collapse collapse show" aria-labelledby="headingBD1" data-bs-parent="#bdAccordion">
+                    <div class="accordion-body">
+                      <p>我们采用以下方式确认推荐关系：</p>
+                      <ul>
+                        <li>推荐链接追踪</li>
+                        <li>注册时填写推荐人信息</li>
+                        <li>推荐人确认机制</li>
+                        <li>系统自动记录推荐关系</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingBD2">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBD2" aria-expanded="false" aria-controls="collapseBD2">
+                      <i class="fas fa-question-circle text-primary me-2"></i>
+                      BD的佣金模式是怎样的？
+                    </button>
+                  </h2>
+                  <div id="collapseBD2" class="accordion-collapse collapse" aria-labelledby="headingBD2" data-bs-parent="#bdAccordion">
+                    <div class="accordion-body">
+                      <p>BD佣金模式包括：</p>
+                      <ul>
+                        <li><strong>流水佣金</strong>：推荐主播/公会的流水分成</li>
+                        <li><strong>一次性奖励</strong>：成功推荐的新用户奖励</li>
+                        <li><strong>持续收益</strong>：推荐用户的长期收益分成</li>
+                        <li><strong>阶梯奖励</strong>：推荐数量达到一定规模的额外奖励</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="headingBD3">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseBD3" aria-expanded="false" aria-controls="collapseBD3">
+                      <i class="fas fa-question-circle text-primary me-2"></i>
+                      BD合作需要什么条件？
+                    </button>
+                  </h2>
+                  <div id="collapseBD3" class="accordion-collapse collapse" aria-labelledby="headingBD3" data-bs-parent="#bdAccordion">
+                    <div class="accordion-body">
+                      <p>BD合作条件：</p>
+                      <ul>
+                        <li>有丰富的人脉资源</li>
+                        <li>了解直播行业</li>
+                        <li>有良好的信誉</li>
+                        <li>能够持续推荐优质资源</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer-container"></div>
+
+  <script src="bootstrap.bundle.min.js"></script>
+  <script src="js/language.js"></script>
+  <script>
+    // 简化的组件加载
+    fetch('components/navbar.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('navbar-container').innerHTML = html;
+        
+        // 高亮当前导航
+        setTimeout(() => {
+          const links = document.querySelectorAll('.nav-link');
+          links.forEach(link => {
+            if(link.getAttribute('href') === location.pathname.split('/').pop()){
+              link.classList.add('active');
+            } else {
+              link.classList.remove('active');
+            }
+          });
+        }, 100);
+      })
+      .catch(error => {
+        console.error('加载 navbar 失败:', error);
+      });
+    
+    fetch('components/footer.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('footer-container').innerHTML = html;
+      })
+      .catch(error => {
+        console.error('加载 footer 失败:', error);
+      });
+
+    // 简化的搜索功能
+    document.addEventListener('DOMContentLoaded', function() {
+      const searchInput = document.getElementById('qaSearch');
+      if (searchInput) {
+        searchInput.addEventListener('input', function() {
+          const searchTerm = this.value.toLowerCase();
+          const accordionItems = document.querySelectorAll('.accordion-item');
+          
+          accordionItems.forEach(item => {
+            const text = item.textContent.toLowerCase();
+            if (text.includes(searchTerm)) {
+              item.style.display = '';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+          
+          if (searchTerm.length === 0) {
+            accordionItems.forEach(item => {
+              item.style.display = '';
+            });
+          }
+        });
+      }
+      
+      // 热门问题链接功能
+      const hotTopicLinks = document.querySelectorAll('.common-topics a');
+      hotTopicLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = this.getAttribute('href').substring(1);
+          const targetTab = document.querySelector(`[data-bs-target="#${target}-content"]`);
+          if (targetTab) {
+            const tab = new bootstrap.Tab(targetTab);
+            tab.show();
+          }
+          
+          if (searchInput) {
+            searchInput.value = '';
+            searchInput.dispatchEvent(new Event('input'));
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

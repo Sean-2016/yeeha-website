@@ -1,0 +1,648 @@
+/* 自定义样式 */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.navbar-brand img {
+  margin-right: 8px;
+}
+
+.flag-icon {
+  margin-right: 4px;
+}
+
+/* 轮播图文字样式 */
+.carousel-caption h2 {
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+
+/* 卡片悬停效果 */
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+/* 按钮悬停效果 */
+.btn:hover {
+  transform: translateY(-1px);
+  transition: all 0.2s ease;
+}
+
+/* 下载按钮样式 */
+.download-btn {
+  min-width: 200px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.download-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  text-decoration: none;
+}
+
+.download-btn i {
+  font-size: 1.5rem;
+  margin-right: 12px;
+}
+
+.download-btn .d-flex {
+  line-height: 1.2;
+}
+
+.download-btn small {
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+.download-btn strong {
+  font-size: 1rem;
+}
+
+/* Q&A 页面样式 */
+.qa-hero {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.qa-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+  opacity: 0.3;
+}
+
+.qa-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.search-container {
+  max-width: 500px;
+}
+
+.search-container .input-group {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-radius: 25px;
+  overflow: hidden;
+}
+
+.search-container .form-control {
+  border: none;
+  padding: 15px 20px;
+  font-size: 1rem;
+}
+
+.search-container .form-control:focus {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.search-container .input-group-text {
+  border: none;
+  padding: 15px 20px;
+}
+
+.common-topics .btn {
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.common-topics .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.qa-illustration {
+  opacity: 0.8;
+}
+
+/* 二级导航样式 */
+.secondary-nav {
+  border-bottom: 1px solid #e9ecef;
+}
+
+.secondary-nav .nav-pills {
+  gap: 10px;
+}
+
+.secondary-nav .nav-link {
+  border-radius: 25px;
+  padding: 12px 24px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.secondary-nav .nav-link:hover {
+  background-color: #e9ecef;
+  border-color: #dee2e6;
+}
+
+.secondary-nav .nav-link.active {
+  background-color: #007bff !important;
+  border-color: #007bff !important;
+  color: white !important;
+}
+
+.secondary-nav .nav-link.active i {
+  color: white !important;
+}
+
+.secondary-nav .nav-link i {
+  font-size: 1.1rem;
+}
+
+/* Q&A 内容区域样式 */
+.qa-content {
+  background-color: #f8f9fa;
+  min-height: 60vh;
+}
+
+.accordion-item {
+  border: none;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.accordion-item:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  transform: translateY(-2px);
+}
+
+.accordion-button {
+  background-color: white;
+  border: none;
+  padding: 20px 24px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: #007bff;
+  color: white;
+  box-shadow: none;
+}
+
+.accordion-button:focus {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.accordion-button::after {
+  background-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.accordion-button:not(.collapsed)::after {
+  filter: brightness(0) invert(1);
+}
+
+.accordion-body {
+  padding: 24px;
+  background-color: white;
+  border-top: 1px solid #e9ecef;
+}
+
+.accordion-body p {
+  margin-bottom: 16px;
+  line-height: 1.6;
+  color: #555;
+}
+
+.accordion-body ul {
+  margin-bottom: 16px;
+}
+
+.accordion-body li {
+  margin-bottom: 8px;
+  line-height: 1.6;
+  color: #555;
+}
+
+.accordion-body strong {
+  color: #333;
+}
+
+/* 搜索高亮样式 */
+.search-highlight {
+  background-color: #fff3cd;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+/* 确保折叠面板正常工作 */
+.accordion-collapse {
+  transition: height 0.35s ease;
+}
+
+.accordion-collapse.collapse:not(.show) {
+  display: none;
+}
+
+.accordion-collapse.collapsing {
+  height: 0;
+  overflow: hidden;
+  transition: height 0.35s ease;
+}
+
+/* 移除可能干扰的样式 */
+.accordion-item[style*="display: none"] {
+  display: none !important;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .carousel-caption h2 {
+    font-size: 1.5rem;
+  }
+  
+  .download-btn {
+    min-width: 180px;
+    padding: 10px 16px;
+  }
+  
+  .download-btn i {
+    font-size: 1.2rem;
+    margin-right: 8px;
+  }
+  
+  .download-btn strong {
+    font-size: 0.9rem;
+  }
+  
+  .qa-hero h1 {
+    font-size: 2rem;
+  }
+  
+  .search-container .form-control {
+    padding: 12px 16px;
+    font-size: 0.9rem;
+  }
+  
+  .search-container .input-group-text {
+    padding: 12px 16px;
+  }
+  
+  .secondary-nav .nav-link {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+  
+  .accordion-button {
+    padding: 16px 20px;
+    font-size: 1rem;
+  }
+  
+  .accordion-body {
+    padding: 20px;
+  }
+}
+
+/* 导航栏样式优化 */
+.navbar {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  min-height: 56px; /* 使用 Bootstrap 默认高度 */
+  padding: 0.5rem 0;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+}
+
+.nav-link {
+  font-weight: 500;
+  transition: color 0.2s ease;
+  padding: 0.5rem 1rem;
+}
+
+.nav-link:hover {
+  color: #007bff !important;
+}
+
+.nav-link.active {
+  color: #007bff !important;
+  font-weight: 600;
+}
+
+/* 语言选择器样式 */
+.dropdown-toggle::after {
+  margin-left: 0.5em;
+}
+
+.dropdown-item {
+  padding: 0.5rem 1rem;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #f8f9fa;
+}
+
+.dropdown-item.active {
+  background-color: #007bff;
+  color: white;
+}
+
+/* 语言选择器在导航栏右侧的样式 */
+.navbar-nav .dropdown {
+  position: relative;
+}
+
+.navbar-nav .dropdown-menu {
+  position: absolute;
+  right: 0;
+  left: auto;
+  min-width: 200px;
+  top: 100%;
+  margin-top: 0;
+}
+
+/* 确保导航栏内容正确对齐 */
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.navbar-nav {
+  align-items: center;
+  margin: 0;
+}
+
+.navbar-toggler {
+  padding: 0.25rem 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  transition: box-shadow 0.15s ease-in-out;
+}
+
+/* 移动端优化 */
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    background-color: white;
+    border-radius: 0.375rem;
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15);
+    margin-top: 0.5rem;
+    padding: 1rem;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+  }
+  
+  .navbar-nav {
+    gap: 0.5rem;
+  }
+  
+  .dropdown-menu {
+    border: none;
+    box-shadow: none;
+    margin-top: 0.5rem;
+  }
+  
+  /* 移动端语言选择器样式 */
+  .navbar-nav .dropdown-menu {
+    position: static;
+    min-width: auto;
+    margin-top: 0.5rem;
+  }
+}
+
+/* 立即加入页面样式 */
+.join-hero {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.join-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+  opacity: 0.3;
+}
+
+.join-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.join-card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.join-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+.join-card .card-body {
+  padding: 2rem;
+}
+
+.join-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.join-btn {
+  border-radius: 25px;
+  padding: 12px 24px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.join-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.contact-item {
+  padding: 1.5rem;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.contact-item h5 {
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.contact-item p {
+  margin-bottom: 0;
+  color: #666;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .join-card .card-body {
+    padding: 1.5rem;
+  }
+  
+  .join-icon {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .join-btn {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+  
+  .contact-item {
+    padding: 1rem;
+  }
+}
+
+/* 滚动指示器样式 */
+.scroll-indicator {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.8;
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.scroll-indicator:hover {
+  opacity: 1;
+}
+
+.scroll-arrow {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+  animation: bounce 2s infinite;
+}
+
+.scroll-arrow i {
+  color: white;
+  font-size: 1.2rem;
+  animation: pulse 2s infinite;
+}
+
+.scroll-text {
+  color: #666;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 4px 12px;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+/* 动画效果 */
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* 当用户滚动时隐藏指示器 */
+.scroll-indicator.hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(20px);
+  pointer-events: none;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .scroll-indicator {
+    bottom: 20px;
+  }
+  
+  .scroll-arrow {
+    width: 35px;
+    height: 35px;
+  }
+  
+  .scroll-arrow i {
+    font-size: 1rem;
+  }
+  
+  .scroll-text {
+    font-size: 0.7rem;
+    padding: 3px 10px;
+  }
+} 

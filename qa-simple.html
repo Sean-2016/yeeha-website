@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Q&A 简化版 - 公司名</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <div id="navbar-container"></div>
+
+  <!-- 简化的Q&A内容 -->
+  <section class="py-5">
+    <div class="container">
+      <h1 class="text-center mb-5">常见问题</h1>
+      
+      <!-- 简单的折叠面板 -->
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="accordion" id="simpleAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="heading1">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">
+                  我没有直播经验，可以申请吗？
+                </button>
+              </h2>
+              <div id="collapse1" class="accordion-collapse collapse show" aria-labelledby="heading1" data-bs-parent="#simpleAccordion">
+                <div class="accordion-body">
+                  当然可以！我们有完善的新人培训体系，从设备调试到内容规划，1对1专属运营会全程指导你。
+                </div>
+              </div>
+            </div>
+            
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="heading2">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
+                  主播的收入构成是怎样的？
+                </button>
+              </h2>
+              <div id="collapse2" class="accordion-collapse collapse" aria-labelledby="heading2" data-bs-parent="#simpleAccordion">
+                <div class="accordion-body">
+                  主播收入主要包括：礼物分成、底薪保障、活动奖金、流量扶持等。
+                </div>
+              </div>
+            </div>
+            
+            <div class="accordion-item">
+              <h2 class="accordion-header" id="heading3">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">
+                  申请主播需要什么设备？
+                </button>
+              </h2>
+              <div id="collapse3" class="accordion-collapse collapse" aria-labelledby="heading3" data-bs-parent="#simpleAccordion">
+                <div class="accordion-body">
+                  基础设备要求：智能手机或电脑、稳定的网络连接、安静的环境、基础的直播软件。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <div id="footer-container"></div>
+
+  <script src="bootstrap.bundle.min.js"></script>
+  <script src="js/language.js"></script>
+  <script>
+    // 动态插入全局组件
+    fetch('components/navbar.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('navbar-container').innerHTML = html;
+        
+        // 高亮当前导航
+        setTimeout(() => {
+          const links = document.querySelectorAll('.nav-link');
+          links.forEach(link => {
+            if(link.getAttribute('href') === location.pathname.split('/').pop()){
+              link.classList.add('active');
+            } else {
+              link.classList.remove('active');
+            }
+          });
+        }, 100);
+      })
+      .catch(error => {
+        console.error('加载 navbar 失败:', error);
+      });
+    
+    fetch('components/footer.html')
+      .then(r => r.text())
+      .then(html => {
+        document.getElementById('footer-container').innerHTML = html;
+      })
+      .catch(error => {
+        console.error('加载 footer 失败:', error);
+      });
+
+    // 页面加载完成后的处理
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('页面加载完成');
+      console.log('Bootstrap 版本:', typeof bootstrap);
+      
+      // 检查折叠组件
+      const accordionItems = document.querySelectorAll('.accordion-item');
+      console.log('找到折叠组件数量:', accordionItems.length);
+      
+      // 测试点击事件
+      accordionItems.forEach((item, index) => {
+        const button = item.querySelector('.accordion-button');
+        if (button) {
+          button.addEventListener('click', function() {
+            console.log('点击了折叠按钮:', index + 1);
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

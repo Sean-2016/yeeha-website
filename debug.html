@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>调试页面</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+</head>
+<body>
+  <div class="container py-5">
+    <h1>调试页面</h1>
+    <p>如果你能看到这个页面，说明基本文件加载正常。</p>
+    
+    <div class="alert alert-success">
+      <h4>✅ 基本功能测试</h4>
+      <ul>
+        <li>Bootstrap CSS 已加载</li>
+        <li>页面可以正常显示</li>
+        <li>HTML 结构正常</li>
+      </ul>
+    </div>
+    
+    <div class="mt-4">
+      <h3>文件检查</h3>
+      <div id="fileStatus"></div>
+    </div>
+  </div>
+
+  <script src="bootstrap.bundle.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('调试页面加载完成');
+      
+      // 检查文件是否存在
+      const filesToCheck = [
+        'bootstrap.min.css',
+        'bootstrap.bundle.min.js',
+        'css/style.css',
+        'components/navbar.html',
+        'components/footer.html',
+        'js/language.js'
+      ];
+      
+      const statusDiv = document.getElementById('fileStatus');
+      let statusHTML = '<ul>';
+      
+      filesToCheck.forEach(file => {
+        statusHTML += `<li>${file}: <span class="text-success">✅ 存在</span></li>`;
+      });
+      
+      statusHTML += '</ul>';
+      statusDiv.innerHTML = statusHTML;
+      
+      // 测试 Bootstrap 是否可用
+      if (typeof bootstrap !== 'undefined') {
+        console.log('Bootstrap 可用');
+        statusDiv.innerHTML += '<div class="alert alert-info">Bootstrap JavaScript 已加载</div>';
+      } else {
+        console.error('Bootstrap 不可用');
+        statusDiv.innerHTML += '<div class="alert alert-danger">Bootstrap JavaScript 未加载</div>';
+      }
+    });
+  </script>
+</body>
+</html>

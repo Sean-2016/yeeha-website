@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分红信息 - 公司名</title>
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <div id="navbar-container"></div>
+
+  <main class="container py-5" style="min-height:60vh;">
+    <h1 class="mb-4 text-center">分红信息</h1>
+    <!-- Tabs -->
+    <ul class="nav nav-tabs justify-content-center" id="payoutTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="streamer-tab" data-bs-toggle="tab" data-bs-target="#streamer" type="button" role="tab" aria-controls="streamer" aria-selected="true">主播</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="guild-tab" data-bs-toggle="tab" data-bs-target="#guild" type="button" role="tab" aria-controls="guild" aria-selected="false">公会长</button>
+      </li>
+    </ul>
+    <div class="tab-content p-4 border border-top-0 bg-white" id="payoutTabsContent">
+      <!-- 主播面板 -->
+      <div class="tab-pane fade show active" id="streamer" role="tabpanel" aria-labelledby="streamer-tab">
+        <h3 id="streamer-title">金牌主播权益与分成</h3>
+        <h5 class="mt-3">收入构成</h5>
+        <ul>
+          <li>礼物分成：占位内容</li>
+          <li>底薪保障：占位内容</li>
+          <li>活动奖金：占位内容</li>
+        </ul>
+        <h5 class="mt-3">社区规则</h5>
+        <ul>
+          <li>核心规则1：占位内容</li>
+          <li>核心规则2：占位内容</li>
+        </ul>
+        <a href="#" class="btn btn-primary mt-3 contact-btn" data-role="streamer">联系主播运营</a>
+      </div>
+      <!-- 公会长面板 -->
+      <div class="tab-pane fade" id="guild" role="tabpanel" aria-labelledby="guild-tab">
+        <h3 id="guild-title">王牌公会政策与扶持</h3>
+        <h5 class="mt-3">收益模式</h5>
+        <ul>
+          <li>流水返点：占位内容</li>
+          <li>管理奖励：占位内容</li>
+          <li>拉新奖励：占位内容</li>
+        </ul>
+        <h5 class="mt-3">公会规则</h5>
+        <ul>
+          <li>核心规则1：占位内容</li>
+          <li>核心规则2：占位内容</li>
+        </ul>
+        <a href="#" class="btn btn-primary mt-3 contact-btn" data-role="guild">联系公会运营</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <div id="footer-container"></div>
+
+  <script src="bootstrap.bundle.min.js"></script>
+  <script src="js/language.js"></script>
+  <script src="js/scroll-indicator.js"></script>
+  <script>
+    // 动态插入全局组件
+    fetch('components/navbar.html')
+      .then(r => {
+        if (!r.ok) {
+          throw new Error(`HTTP error! status: ${r.status}`);
+        }
+        return r.text();
+      })
+      .then(html => {
+        document.getElementById('navbar-container').innerHTML = html;
+        
+        // 延迟执行，确保 DOM 完全渲染
+        setTimeout(() => {
+          // 强制重新初始化 Bootstrap 组件
+          if (typeof bootstrap !== 'undefined') {
+            // 重新初始化下拉菜单
+            const dropdowns = document.querySelectorAll('.dropdown-toggle');
+            dropdowns.forEach(dropdown => {
+              new bootstrap.Dropdown(dropdown);
+            });
+            
+            // 重新初始化折叠组件
+            const collapses = document.querySelectorAll('[data-bs-toggle="collapse"]');
+            collapses.forEach(collapse => {
+              new bootstrap.Collapse(collapse);
+            });
+          }
+          
+          // 高亮当前导航
+          const links = document.querySelectorAll('.nav-link');
+          links.forEach(link => {
+            if(link.getAttribute('href') === location.pathname.split('/').pop()){
+              link.classList.add('active');
+            } else {
+              link.classList.remove('active');
+            }
+          });
+        }, 100);
+      })
+      .catch(error => {
+        console.error('加载 navbar 失败:', error);
+        document.getElementById('navbar-container').innerHTML = '<div class="alert alert-danger">导航栏加载失败: ' + error.message + '</div>';
+      });
+    
+    fetch('components/footer.html').then(r=>r.text()).then(html=>{
+      document.getElementById('footer-container').innerHTML = html;
+    });
+
+    // 联系按钮链接管理
+    const contactLinks = {
+      zh: {
+        streamer: 'https://wa.me/1234567890?text=主播合作咨询',
+        guild: 'https://wa.me/1234567890?text=公会合作咨询'
+      },
+      en: {
+        streamer: 'https://wa.me/1234567890?text=Streamer%20Partnership%20Inquiry',
+        guild: 'https://wa.me/1234567890?text=Guild%20Partnership%20Inquiry'
+      },
+      ar: {
+        streamer: 'https://wa.me/1234567890?text=استفسار%20شراكة%20البث',
+        guild: 'https://wa.me/1234567890?text=استفسار%20شراكة%20النقابة'
+      },
+      id: {
+        streamer: 'https://wa.me/1234567890?text=Pertanyaan%20Kemitraan%20Streamer',
+        guild: 'https://wa.me/1234567890?text=Pertanyaan%20Kemitraan%20Guild'
+      },
+      hi: {
+        streamer: 'https://wa.me/1234567890?text=स्ट्रीमर%20साझेदारी%20पूछताछ',
+        guild: 'https://wa.me/1234567890?text=गिल्ड%20साझेदारी%20पूछताछ'
+      }
+    };
+
+    // 更新联系按钮链接
+    function updateContactLinks(language) {
+      const contactButtons = document.querySelectorAll('.contact-btn');
+      contactButtons.forEach(btn => {
+        const role = btn.getAttribute('data-role');
+        if (contactLinks[language] && contactLinks[language][role]) {
+          btn.href = contactLinks[language][role];
+        }
+      });
+    }
+
+    // 监听语言变化
+    document.addEventListener('DOMContentLoaded', function() {
+      // 初始化时设置当前语言的链接
+      const currentLang = localStorage.getItem('selectedLanguage') || 'zh';
+      updateContactLinks(currentLang);
+
+      // 监听语言切换事件
+      document.addEventListener('languageChanged', function(e) {
+        updateContactLinks(e.detail.language);
+      });
+    });
+  </script>
+</body>
+</html>
